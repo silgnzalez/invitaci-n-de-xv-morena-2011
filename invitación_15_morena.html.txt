@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación 15 Años Morena</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #1f4fbf, #70a1ff);
+        color: #ffffff;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+    p {
+        font-size: 16px;
+        margin: 10px 0;
+    }
+    .button {
+        display: inline-block;
+        padding: 15px 25px;
+        margin: 10px;
+        font-size: 16px;
+        color: #1f4fbf;
+        background-color: #ffffff;
+        border-radius: 50%;
+        text-decoration: none;
+        width: 80px;
+        height: 80px;
+        line-height: 50px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .countdown {
+        font-size: 20px;
+        margin: 20px 0;
+        font-weight: bold;
+        color: #ffffff;
+    }
+    .flowers {
+        width: 100%;
+        max-width: 250px;
+        margin: 20px auto;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <img src="https://i.imgur.com/Qh1XK2y.png" alt="Flores azules" class="flowers">
+    <h1>MIS QUINCE AÑOS – MORENA</h1>
+    <p>Con muchísima alegría quiero invitarte a celebrar una noche mágica e inolvidable.</p>
+    <p>✨ Código de vestimenta: <b>FORMAL</b></p>
+    <p>📅 12 de septiembre de 2026</p>
+
+    <div class="countdown" id="countdown">Cargando cuenta regresiva...</div>
+
+    <a href="https://maps.app.goo.gl/N2AgeDeUd55EA6tj6" class="button" target="_blank" title="Ubicación">📍</a>
+    <a href="https://wa.me/542634400369" class="button" target="_blank" title="Confirmar asistencia">✅</a>
+</div>
+
+<script>
+// Configuración de la cuenta regresiva
+const eventDate = new Date('September 12, 2026 20:00:00').getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if(distance < 0){
+        document.getElementById('countdown').innerHTML = '¡La fiesta comenzó!';
+        clearInterval(timer);
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('countdown').innerHTML = `Faltan ${days} días ${hours}h ${minutes}m ${seconds}s`;
+}
+
+const timer = setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>
